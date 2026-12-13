@@ -1,0 +1,6 @@
+{
+  "name": "Zero-Cost AI Handoff Studio",
+  "description": "Zero-cost, 100% AI-driven multi-team handoff architecture, prompts for Google AI Studio & Antigravity, and late-binding brand/design injector for the Student Training & Internship Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

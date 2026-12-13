@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --cv-mint: #059669;
+    --cv-mint-bright: #00E5B0;
+    --cv-violet: #7C3AED;
+    --aura-blue: #0075EB;
+    --aura-ink: #1D1D1F;
+    --aura-gray: #515154;
+    --cv-tile-start: #FFFFFF;
+    --cv-tile-end: #EBFDF6;
+    --cv-rim-bottom: rgba(15, 23, 42, 0.14);
+    --cv-c-stroke: #0F172A;
+    --cv-v-start: #059669;
+    --cv-v-end: #0284C7;
+    color-scheme: light dark;
+  }
+
+  .dark {
+    --cv-tile-start: #13192B;
+    --cv-tile-end: #070910;
+    --cv-rim-bottom: rgba(255, 255, 255, 0.08);
+    --cv-c-stroke: #F8FAFC;
+    --cv-v-start: #00E5B0;
+    --cv-v-end: #38BDF8;
+  }
+
+  html,
+  body {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', 'DM Sans', system-ui, -apple-system, sans-serif;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-y: contain;
+  }
+
+  html[dir='ltr'] body,
+  [dir='ltr'] {
+    font-family: 'DM Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+
+  html[dir='ltr'] h1,
+  html[dir='ltr'] h2,
+  html[dir='ltr'] .font-display,
+  [dir='ltr'] .font-display {
+    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Completely hide all visible scrollbars while preserving smooth scroll */
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle zero-cost micro-grain texture overlay */
+.cv-noise-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Signature Aura Arch avatar/frame shape */
+.arch-frame {
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* Desktop cursor pointer spotlight surface (CSS custom properties only, zero re-renders) */
+.cv-spotlight {
+  position: relative;
+}
+
+.cv-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(0, 229, 176, 0.11),
+    rgba(124, 58, 237, 0.05) 40%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.dark .cv-spotlight::before {
+  background: radial-gradient(
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(0, 229, 176, 0.14),
+    rgba(139, 92, 246, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Slow ambient drift animation (compositor transform only) */
+@keyframes cvAmbientDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-ambient-drift {
+  animation: cvAmbientDrift 16s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: cvAmbientDrift 20s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse {
+    animation: none;
+  }
+}
